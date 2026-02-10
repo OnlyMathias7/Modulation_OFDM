@@ -23,7 +23,7 @@ for i = 1: M
 end
 
 % Creation du canal multi - trajets
-h = canalMultitrajets (20 , [0 3 8] , [1 , 0.5* exp (1j*pi /4) , 0.3* exp ( -1 j *pi /3) ])
+h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp (1j*pi /4) , 0.3* exp ( -1j *pi /3) ]);
 
 
 % % Transmission
