@@ -1,0 +1,40 @@
+clc, clear, close all,
+
+% Parametres du systeme OFDM
+N = 64; % Nombre de sous - porteuses
+N_CP = 16; % Longueur du prefixe cyclique
+M = 10; % Nombre de symboles OFDM
+N_bits = M * N * 2; % Nombre total de bits (2 bits / symbole QPSK )
+
+% Generation des bits aleatoires
+ bits = randi ([0 1] , 1 , N_bits ) ;
+% Modulation QPSK
+symboles = modulationQPSK ( bits ) ;
+
+% Reshape en matrice ( chaque colonne = un symbole OFDM )
+symboles_mat = reshape ( symboles , N , M ) ;
+
+% % Generation de la trame OFDM
+% signal_emis = [];
+% for i = 1: M
+%     sig_ofdm = modulationOFDM ( symboles_mat (: , i ) , N ) ;
+%     sig_avec_cp = ajouterCP ( sig_ofdm , N_CP ) ;
+% 	signal_emis = [ signal_emis ; sig_avec_cp ];
+% end
+% 
+% % Creation du canal multi - trajets
+% h = canalMultitrajets (20 , [0 3 8] , [1 , 0.5* exp (1 j *pi /4) , 0.3* exp ( -1 j *pi /3) ])
+% 
+% 
+% % Transmission
+% SNR_dB = 20;
+% signal_recu = transmissionCanal ( signal_emis , h , SNR_dB ) ;
+% 
+% % Reception et demodulation
+% % (à completer )
+% 
+% % Calcul du BER
+% % (à completer )
+
+
+

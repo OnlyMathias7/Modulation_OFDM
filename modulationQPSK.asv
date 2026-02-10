@@ -1,0 +1,15 @@
+function symboles = modulationQPSK ( bits )
+% bits : vecteur de bits (0 ou 1)
+% symboles : vecteur de symboles QPSK complexes
+
+% Verification que le nombre de bits est pair
+if mod ( length ( bits ) , 2) ~= 0
+	error ("Le? nombre ?de? bits ? doit ? etre ? pair ? pour ? QPSK ") ;
+end
+N = size(bits,2)/2;
+for i=1:N
+    p_bits(i,:) = [bits(i*2-1) bits(i*2)];
+end 
+disp(p_bits);
+symboles = 1;
+end
