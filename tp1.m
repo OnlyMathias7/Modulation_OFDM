@@ -14,13 +14,13 @@ symboles = modulationQPSK ( bits ) ;
 % Reshape en matrice ( chaque colonne = un symbole OFDM )
 symboles_mat = reshape ( symboles , N , M ) ;
 
-% % Generation de la trame OFDM
-% signal_emis = [];
-% for i = 1: M
-%     sig_ofdm = modulationOFDM ( symboles_mat (: , i ) , N ) ;
-%     sig_avec_cp = ajouterCP ( sig_ofdm , N_CP ) ;
-% 	signal_emis = [ signal_emis ; sig_avec_cp ];
-% end
+% Generation de la trame OFDM
+signal_emis = [];
+for i = 1: M
+    sig_ofdm = modulationOFDM ( symboles_mat (: , i ) , N ) ;
+    sig_avec_cp = ajouterCP ( sig_ofdm , N_CP ) ;
+	signal_emis = [ signal_emis ; sig_avec_cp ];
+end
 % 
 % % Creation du canal multi - trajets
 % h = canalMultitrajets (20 , [0 3 8] , [1 , 0.5* exp (1 j *pi /4) , 0.3* exp ( -1 j *pi /3) ])
