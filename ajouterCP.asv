@@ -1,0 +1,13 @@
+function signal_avec_CP = ajouterCP ( signal_OFDM , N_CP )
+% signal_OFDM : signal OFDM temporel
+% N_CP : longueur du prefixe cyclique
+% signal_avec_CP : signal avec CP insere
+
+
+% A COMPLETER
+% 1. Extraire les N_CP derniers echantillons
+signal_OFDM(N_CP-
+
+
+% 2. Les concatener au debut du signal
+end

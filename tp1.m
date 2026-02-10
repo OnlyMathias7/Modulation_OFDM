@@ -21,11 +21,11 @@ for i = 1: M
     sig_avec_cp = ajouterCP ( sig_ofdm , N_CP ) ;
 	signal_emis = [ signal_emis ; sig_avec_cp ];
 end
-% 
-% % Creation du canal multi - trajets
-% h = canalMultitrajets (20 , [0 3 8] , [1 , 0.5* exp (1 j *pi /4) , 0.3* exp ( -1 j *pi /3) ])
-% 
-% 
+
+% Creation du canal multi - trajets
+h = canalMultitrajets (20 , [0 3 8] , [1 , 0.5* exp (1j*pi /4) , 0.3* exp ( -1 j *pi /3) ])
+
+
 % % Transmission
 % SNR_dB = 20;
 % signal_recu = transmissionCanal ( signal_emis , h , SNR_dB ) ;
