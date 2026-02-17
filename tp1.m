@@ -7,7 +7,7 @@ M = 10; % Nombre de symboles OFDM
 N_bits = M * N * 2; % Nombre total de bits (2 bits / symbole QPSK )
 
 % Generation des bits aleatoires
- bits = randi ([0 1] , 1 , N_bits ) ;
+bits = randi ([0 1] , 1 , N_bits ) ;
 % Modulation QPSK
 symboles = modulationQPSK ( bits ) ;
 
@@ -29,9 +29,9 @@ h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp(1j*pi /4) , 0.3* exp( -1j *pi
 % Transmission
 SNR_dB = 20;
 signal_recu = transmissionCanal( signal_emis , h , SNR_dB );
+signal_OFDM = supprimerCP(signal_recu , M , N , N_CP);
 
 % Reception et demodulation
-% (à completer )
 
 % Calcul du BER
 % (à completer )
