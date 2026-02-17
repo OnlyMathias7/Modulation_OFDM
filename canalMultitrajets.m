@@ -6,6 +6,10 @@ function h = canalMultitrajets (L , delais , gains )
 
 % A COMPLETER
 % 1. Initialiser h avec des zeros
+h = zeros(L,1);
 % 2. Placer les gains aux positions correspondant aux delais
-
-end
+    for i=1:length(delais)
+        j = delais(i);
+        h(j+1)=gains(i);   
+    end
+end 
