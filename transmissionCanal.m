@@ -6,7 +6,8 @@ function signal_recu = transmissionCanal ( signal_emis , h , SNR_dB )
 
 % A COMPLETER
 % 1. Convolution du signal avec la reponse du canal
-sc = conv(signal_emis,h);
+%sc = conv(signal_emis,h);
+sc = filter( h, 1, signal_emis);
 % 2. Calcul de la puissance du signal
 alpha = sqrt(var(sc)/(10.^(SNR_dB/10)));
 % 3. Ajout d’un bruit blanc gaussien complexe ( AWGN )
