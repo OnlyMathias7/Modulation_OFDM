@@ -23,16 +23,23 @@ for i = 1: M
 end
 
 % Creation du canal multi - trajets
-h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
+%h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
+h = canalMultitrajets(20 , [0 3 8] , [1 ,0.6*exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
 
 
 % Transmission
-SNR_dB = 20;
+SNR_dB = 30;
 signal_recu = transmissionCanal( signal_emis , h , SNR_dB );
-signal_OFDM = supprimerCP(signal_recu , M , N , N_CP);
+signal_sans_CP = supprimerCP(signal_recu , M , N , N_CP);
 
 % Reception et demodulation
+signal_demo = demodulationOFDM(signal_sans_CP, N);
+figure
+plot(real(signal_demo), imag(signal_demo), 'o');
 
+signal_egaliser = egalisation(signal_demo, h);
+figure
+plot(real(signal_egaliser), imag(signal_egaliser), 'o');
 % Calcul du BER
 % (à completer )
 
