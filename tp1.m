@@ -37,7 +37,7 @@ signal_demo = demodulationOFDM(signal_sans_CP, N);
 figure
 plot(real(signal_demo), imag(signal_demo), 'o');
 
-signal_egaliser = egalisation(signal_demo, h);
+signal_egaliser = egalisation(signal_demo, h, N);
 figure
 plot(real(signal_egaliser), imag(signal_egaliser), 'o');
 % Calcul du BER
