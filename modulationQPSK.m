@@ -19,7 +19,7 @@ for i=1:N
         case ['1';'0']
             symboles(i) = (-1+1*j)/sqrt(2);
         case ['1';'1']
-            symboles(i) = (-1+1*j)/sqrt(2);
+            symboles(i) = (-1-1*j)/sqrt(2);
     end
 end
 
