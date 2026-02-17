@@ -26,15 +26,15 @@ end
 h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
 
 
-% % Transmission
-% SNR_dB = 20;
-% signal_recu = transmissionCanal ( signal_emis , h , SNR_dB ) ;
-% 
-% % Reception et demodulation
-% % (à completer )
-% 
-% % Calcul du BER
-% % (à completer )
+% Transmission
+SNR_dB = 20;
+signal_recu = transmissionCanal( signal_emis , h , SNR_dB );
+
+% Reception et demodulation
+% (à completer )
+
+% Calcul du BER
+% (à completer )
 
 
 
