@@ -2,7 +2,7 @@ clc, clear, close all,
 
 % Parametres du systeme OFDM
 N = 64; % Nombre de sous - porteuses
-N_CP = 16; % Longueur du prefixe cyclique
+N_CP = 32; % Longueur du prefixe cyclique
 M = 10; % Nombre de symboles OFDM
 N_bits = M * N * 2; % Nombre total de bits (2 bits / symbole QPSK )
 
@@ -24,7 +24,7 @@ end
 
 % Creation du canal multi - trajets
 %h = canalMultitrajets(20 , [0 3 8] , [1 , 0.5* exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
-h = canalMultitrajets(20 , [0 3 8] , [1 ,0.6*exp(1j*pi /4) , 0.3* exp( -1j *pi /3) ]);
+h = canalMultitrajets(20 , [0 3 8 19] , [1 ,0.6*exp(1j*pi /4) , 0.3* exp( -1j *pi /3), 0.8* exp( -1j *pi /3) ]);
 
 
 % Transmission
